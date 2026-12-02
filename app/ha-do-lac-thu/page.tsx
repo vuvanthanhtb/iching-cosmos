@@ -7,7 +7,7 @@ import { WUXING } from "@/lib/data/wuxing";
 
 export const metadata: Metadata = { title: "Hà Đồ – Lạc Thư – I Ching Cosmos" };
 
-export default function HeLuoPage() {
+const HeLuoPage = () => {
   const triAt = (n: number) => Object.values(TRIGRAMS).find((t) => t.hauThien.lacThu === n);
   return (
     <main className="page">
@@ -22,13 +22,17 @@ export default function HeLuoPage() {
         <div className="card">
           <h2 style={{ marginTop: 0 }}>Hà Đồ – Thiên Đạo</h2>
           <HeTuDiagram />
-          <p style={{ color: "var(--muted)" }}>Tổng các số 1 → 10 = 55, “số của trời đất”. Số sinh (1–5) ở trong, số thành (6–10) ở ngoài.</p>
+          <p style={{ color: "var(--muted)" }}>
+            Tổng các số 1 → 10 = 55, “số của trời đất”. Số sinh (1–5) ở trong, số thành (6–10) ở ngoài.
+          </p>
           <table>
             <tbody>
               {HE_TU.map((h) => (
                 <tr key={h.direction}>
                   <td>{DIRECTIONS[h.direction].name}</td>
-                  <td>{h.inner} · {h.outer}</td>
+                  <td>
+                    {h.inner} · {h.outer}
+                  </td>
                   <td style={{ color: WUXING[h.element].color }}>{WUXING[h.element].name}</td>
                   <td style={{ fontStyle: "italic" }}>{h.verse}</td>
                 </tr>
@@ -49,7 +53,16 @@ export default function HeLuoPage() {
                 {LUO_SHU.map((row, r) => (
                   <tr key={r}>
                     {row.map((n) => (
-                      <td key={n} style={{ border: "1px solid var(--line)", width: 54, height: 54, textAlign: "center", color: n % 2 ? "#f5e9cc" : "#c0563a" }}>
+                      <td
+                        key={n}
+                        style={{
+                          border: "1px solid var(--line)",
+                          width: 54,
+                          height: 54,
+                          textAlign: "center",
+                          color: n % 2 ? "#f5e9cc" : "#c0563a",
+                        }}
+                      >
                         {n}
                       </td>
                     ))}
@@ -69,7 +82,12 @@ export default function HeLuoPage() {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Số</th><th>Cung</th><th>Quái</th><th>Hành</th></tr>
+            <tr>
+              <th>Số</th>
+              <th>Cung</th>
+              <th>Quái</th>
+              <th>Hành</th>
+            </tr>
           </thead>
           <tbody>
             {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => {
@@ -88,4 +106,6 @@ export default function HeLuoPage() {
       </div>
     </main>
   );
-}
+};
+
+export default HeLuoPage;

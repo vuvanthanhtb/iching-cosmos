@@ -4,7 +4,7 @@ import SolarTermWheel from "./SolarTermWheel";
 
 export const metadata: Metadata = { title: "24 Tiết Khí – I Ching Cosmos" };
 
-export default function TietKhiPage() {
+const TietKhiPage = () => {
   return (
     <main className="page">
       <h1>24 Tiết Khí 二十四節氣</h1>
@@ -20,7 +20,15 @@ export default function TietKhiPage() {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>#</th><th>Tiết khí</th><th>Hán tự</th><th>Ngày (≈)</th><th>Hoàng kinh</th><th>Mùa</th><th>Ý nghĩa</th></tr>
+            <tr>
+              <th>#</th>
+              <th>Tiết khí</th>
+              <th>Hán tự</th>
+              <th>Ngày (≈)</th>
+              <th>Hoàng kinh</th>
+              <th>Mùa</th>
+              <th>Ý nghĩa</th>
+            </tr>
           </thead>
           <tbody>
             {SOLAR_TERMS.map((t) => (
@@ -28,7 +36,9 @@ export default function TietKhiPage() {
                 <td>{t.index + 1}</td>
                 <td style={{ color: SEASONS[t.season].color }}>{t.name}</td>
                 <td className="han">{t.han}</td>
-                <td>{String(t.day).padStart(2, "0")}/{String(t.month).padStart(2, "0")}</td>
+                <td>
+                  {String(t.day).padStart(2, "0")}/{String(t.month).padStart(2, "0")}
+                </td>
                 <td>{t.longitude}°</td>
                 <td>{SEASONS[t.season].name}</td>
                 <td>{t.meaning}</td>
@@ -40,4 +50,6 @@ export default function TietKhiPage() {
       <p style={{ color: "var(--muted)", fontSize: 13 }}>Ngày dương lịch có thể lệch ±1 ngày tuỳ năm.</p>
     </main>
   );
-}
+};
+
+export default TietKhiPage;

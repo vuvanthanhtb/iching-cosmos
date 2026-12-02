@@ -4,7 +4,7 @@ import { HE_TU, LUO_SHU, LUO_SHU_DIRECTION } from "@/lib/data/heluo";
 const YANG = "#f5e9cc";
 const YIN = "#1a1412";
 
-function Dots({ pts, yang }: { pts: [number, number][]; yang: boolean }) {
+const Dots = ({ pts, yang }: { pts: [number, number][]; yang: boolean }) => {
   return (
     <g>
       {pts.length > 1 && (
@@ -15,25 +15,27 @@ function Dots({ pts, yang }: { pts: [number, number][]; yang: boolean }) {
       ))}
     </g>
   );
-}
+};
 
 /** n chấm xếp thẳng hàng, tâm (x, y), theo hướng (dx, dy) */
-function row(n: number, x: number, y: number, dx: number, dy: number, gap = 15): [number, number][] {
+const row = (n: number, x: number, y: number, dx: number, dy: number, gap = 15): [number, number][] => {
   return Array.from({ length: n }, (_, k) => {
     const o = (k - (n - 1) / 2) * gap;
     return [x + dx * o, y + dy * o] as [number, number];
   });
-}
+};
 
-export function HeTuDiagram() {
+export const HeTuDiagram = () => {
   const S = 420;
   const c = S / 2;
   return (
     <svg viewBox={`0 0 ${S} ${S}`} className="svg-wrap" role="img" aria-label="Hà Đồ">
       {HE_TU.filter((h) => h.direction !== "C").map((h) => {
         const a = deg2rad(DIRECTIONS[h.direction].angle);
-        const ux = Math.cos(a), uy = Math.sin(a);
-        const tx = -uy, ty = ux;
+        const ux = Math.cos(a),
+          uy = Math.sin(a);
+        const tx = -uy,
+          ty = ux;
         return (
           <g key={h.direction}>
             <Dots pts={row(h.inner, c + ux * 70, c + uy * 70, tx, ty)} yang={h.inner % 2 === 1} />
@@ -45,19 +47,40 @@ export function HeTuDiagram() {
         );
       })}
       {/* Trung cung: 5 chấm trắng hình chữ thập, 10 chấm đen chia trên dưới */}
-      <Dots pts={[[c, c - 15], [c, c], [c, c + 15]]} yang />
-      <Dots pts={[[c - 15, c], [c + 15, c]]} yang />
+      <Dots
+        pts={[
+          [c, c - 15],
+          [c, c],
+          [c, c + 15],
+        ]}
+        yang
+      />
+      <Dots
+        pts={[
+          [c - 15, c],
+          [c + 15, c],
+        ]}
+        yang
+      />
       <Dots pts={row(5, c, c - 38, 1, 0)} yang={false} />
       <Dots pts={row(5, c, c + 38, 1, 0)} yang={false} />
     </svg>
   );
-}
-
-const CELL_DIR: Record<Direction, [number, number]> = {
-  S: [0, -1], N: [0, 1], E: [-1, 0], W: [1, 0], SE: [-1, -1], SW: [1, -1], NE: [-1, 1], NW: [1, 1], C: [0, 0],
 };
 
-export function LuoShuDiagram() {
+const CELL_DIR: Record<Direction, [number, number]> = {
+  S: [0, -1],
+  N: [0, 1],
+  E: [-1, 0],
+  W: [1, 0],
+  SE: [-1, -1],
+  SW: [1, -1],
+  NE: [-1, 1],
+  NW: [1, 1],
+  C: [0, 0],
+};
+
+export const LuoShuDiagram = () => {
   const S = 420;
   const c = S / 2;
   const cell = 120;
@@ -72,8 +95,21 @@ export function LuoShuDiagram() {
         if (dir === "C") {
           return (
             <g key={n}>
-              <Dots pts={[[x, y - 15], [x, y], [x, y + 15]]} yang />
-              <Dots pts={[[x - 15, y], [x + 15, y]]} yang />
+              <Dots
+                pts={[
+                  [x, y - 15],
+                  [x, y],
+                  [x, y + 15],
+                ]}
+                yang
+              />
+              <Dots
+                pts={[
+                  [x - 15, y],
+                  [x + 15, y],
+                ]}
+                yang
+              />
             </g>
           );
         }
@@ -97,4 +133,4 @@ export function LuoShuDiagram() {
       })}
     </svg>
   );
-}
+};

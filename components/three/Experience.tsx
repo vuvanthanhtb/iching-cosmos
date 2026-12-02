@@ -9,7 +9,7 @@ import Scene from "./Scene";
 import InfoPanel from "./InfoPanel";
 import { DEFAULT_LAYERS, LAYER_LABELS, type Layers, type Selection } from "./types";
 
-export default function Experience() {
+const Experience = () => {
   const [layers, setLayers] = useState<Layers>(DEFAULT_LAYERS);
   const [selection, setSelection] = useState<Selection>(null);
   const [autoRotate, setAutoRotate] = useState(true);
@@ -20,11 +20,7 @@ export default function Experience() {
 
   return (
     <div className="stage">
-      <Canvas
-        camera={{ position: [0, 9, 16.5], fov: 45, near: 0.1, far: 200 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true }}
-      >
+      <Canvas camera={{ position: [0, 9, 16.5], fov: 45, near: 0.1, far: 200 }} dpr={[1, 2]} gl={{ antialias: true }}>
         <Suspense fallback={null}>
           <Scene layers={layers} selection={selection} onSelect={setSelection} />
           <EffectComposer>
@@ -76,16 +72,24 @@ export default function Experience() {
           Tự xoay
         </label>
         <div className="row">
-          <button className="btn" onClick={() => setAll(true)}>Hiện tất cả</button>
-          <button className="btn" onClick={() => setAll(false)}>Ẩn tất cả</button>
+          <button className="btn" onClick={() => setAll(true)}>
+            Hiện tất cả
+          </button>
+          <button className="btn" onClick={() => setAll(false)}>
+            Ẩn tất cả
+          </button>
         </div>
       </div>
 
       <InfoPanel selection={selection} onClose={() => setSelection(null)} />
 
       {!selection && (
-        <div className="overlay hint">Kéo để xoay · Cuộn để phóng to · Nhấp vào quẻ, hành, tiết khí để xem chi tiết</div>
+        <div className="overlay hint">
+          Kéo để xoay · Cuộn để phóng to · Nhấp vào quẻ, hành, tiết khí để xem chi tiết
+        </div>
       )}
     </div>
   );
-}
+};
+
+export default Experience;

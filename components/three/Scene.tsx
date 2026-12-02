@@ -33,19 +33,19 @@ const GLOW_BLUE = new THREE.Color(0.5, 1.1, 3.0);
 
 const HTML_Z: [number, number] = [40, 0];
 
-function ring(r: number, y: number, seg = 160): [number, number, number][] {
+const ring = (r: number, y: number, seg = 160): [number, number, number][] => {
   const pts: [number, number, number][] = [];
   for (let i = 0; i <= seg; i++) {
     const a = (i / seg) * Math.PI * 2;
     pts.push([r * Math.cos(a), y, r * Math.sin(a)]);
   }
   return pts;
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Thái Cực                                                             */
 /* ------------------------------------------------------------------ */
-function Taiji({
+const Taiji = ({
   radius,
   position,
   speed = 0.25,
@@ -53,7 +53,7 @@ function Taiji({
   radius: number;
   position: [number, number, number];
   speed?: number;
-}) {
+}) => {
   const tex = useMemo(() => getTaijiTexture(), []);
   const ref = useRef<THREE.Mesh>(null);
   useFrame((_, dt) => {
@@ -67,9 +67,9 @@ function Taiji({
       </mesh>
     </Billboard>
   );
-}
+};
 
-function GlowSprite({
+const GlowSprite = ({
   position,
   color,
   scale = 1,
@@ -79,7 +79,7 @@ function GlowSprite({
   color: string | THREE.Color;
   scale?: number;
   opacity?: number;
-}) {
+}) => {
   const tex = useMemo(() => getGlowTexture(), []);
   return (
     <sprite position={position} scale={[scale, scale, scale]}>
@@ -94,12 +94,12 @@ function GlowSprite({
       />
     </sprite>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Tầng trên: Hà Đồ – Thiên Đạo                                          */
 /* ------------------------------------------------------------------ */
-function HeTuLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
+const HeTuLayer = ({ onSelect }: { onSelect: (s: Selection) => void }) => {
   const sweep = useRef<THREE.Mesh>(null);
   useFrame((_, dt) => {
     if (sweep.current) sweep.current.rotation.z += dt * 0.35;
@@ -129,14 +129,8 @@ function HeTuLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
     return out;
   }, []);
 
-  const tokens = useMemo(
-    () => Array.from({ length: 12 }, (_, i) => polar3(2.75, i * 30 + 15, TOP_Y)),
-    [],
-  );
-  const innerTokens = useMemo(
-    () => Array.from({ length: 6 }, (_, i) => polar3(1.85, i * 60, TOP_Y)),
-    [],
-  );
+  const tokens = useMemo(() => Array.from({ length: 12 }, (_, i) => polar3(2.75, i * 30 + 15, TOP_Y)), []);
+  const innerTokens = useMemo(() => Array.from({ length: 6 }, (_, i) => polar3(1.85, i * 60, TOP_Y)), []);
 
   return (
     <group>
@@ -205,12 +199,12 @@ function HeTuLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
       </Html>
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Bát quái (Tiên thiên / Hậu thiên)                                     */
 /* ------------------------------------------------------------------ */
-function BaguaRing({
+const BaguaRing = ({
   mode,
   y,
   radius,
@@ -220,10 +214,19 @@ function BaguaRing({
   y: number;
   radius: number;
   onSelect: (s: Selection) => void;
-}) {
+}) => {
   return (
     <group>
-      <Line points={ring(radius, y)} color={GOLD} lineWidth={0.8} transparent opacity={0.3} dashed dashSize={0.12} gapSize={0.08} />
+      <Line
+        points={ring(radius, y)}
+        color={GOLD}
+        lineWidth={0.8}
+        transparent
+        opacity={0.3}
+        dashed
+        dashSize={0.12}
+        gapSize={0.08}
+      />
       {TRIGRAM_ORDER.map((k) => {
         const t = TRIGRAMS[k];
         const dir = mode === "tien" ? t.tienThien.direction : t.hauThien.direction;
@@ -241,18 +244,12 @@ function BaguaRing({
       })}
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* 64 quẻ – vòng tròn Phục Hy                                            */
 /* ------------------------------------------------------------------ */
-function HexagramRing({
-  selected,
-  onSelect,
-}: {
-  selected: number | null;
-  onSelect: (s: Selection) => void;
-}) {
+const HexagramRing = ({ selected, onSelect }: { selected: number | null; onSelect: (s: Selection) => void }) => {
   const R = 4.7;
   return (
     <group>
@@ -274,26 +271,25 @@ function HexagramRing({
       })}
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Xoắn kép âm dương + trục Đạo                                         */
 /* ------------------------------------------------------------------ */
-function helixPoint(t: number, phase: number): THREE.Vector3 {
+const helixPoint = (t: number, phase: number): THREE.Vector3 => {
   const yTop = TOP_Y - 0.15;
   const yBot = BASE_Y + 0.35;
   const y = yTop - t * (yTop - yBot);
   const r = 0.55 + 2.55 * Math.pow(t, 1.35);
   const th = phase + t * Math.PI * 2 * 3.1;
   return new THREE.Vector3(r * Math.cos(th), y, r * Math.sin(th));
-}
+};
 
-function Helix() {
+const Helix = () => {
   const curves = useMemo(
     () =>
       [0, Math.PI].map(
-        (phase) =>
-          new THREE.CatmullRomCurve3(Array.from({ length: 220 }, (_, i) => helixPoint(i / 219, phase))),
+        (phase) => new THREE.CatmullRomCurve3(Array.from({ length: 220 }, (_, i) => helixPoint(i / 219, phase))),
       ),
     [],
   );
@@ -341,9 +337,9 @@ function Helix() {
       </Html>
     </group>
   );
-}
+};
 
-function Axis() {
+const Axis = () => {
   const lantern = useRef<THREE.Mesh>(null);
   useFrame((_, dt) => {
     if (lantern.current) lantern.current.rotation.y += dt * 0.5;
@@ -368,12 +364,12 @@ function Axis() {
       <pointLight position={[0, APEX_Y, 0]} color="#ff9a55" intensity={6} distance={6} />
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Tầng giữa: 24 tiết khí – Tứ tượng – Ngũ hành                         */
 /* ------------------------------------------------------------------ */
-function SolarTermRing({ onSelect }: { onSelect: (s: Selection) => void }) {
+const SolarTermRing = ({ onSelect }: { onSelect: (s: Selection) => void }) => {
   const R = 5.3;
   const now = useMemo(() => currentSolarTerm(), []);
   return (
@@ -405,9 +401,9 @@ function SolarTermRing({ onSelect }: { onSelect: (s: Selection) => void }) {
       })}
     </group>
   );
-}
+};
 
-function FourSymbolsLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
+const FourSymbolsLayer = ({ onSelect }: { onSelect: (s: Selection) => void }) => {
   const R = 6.75;
   return (
     <group>
@@ -422,7 +418,11 @@ function FourSymbolsLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
               <meshBasicMaterial color={s.color} />
             </mesh>
             <Html position={[p[0], p[1] + 0.45, p[2]]} center zIndexRange={HTML_Z}>
-              <div className="l3 l3-sym" style={{ color: s.color }} onClick={() => onSelect({ kind: "symbol", key: s.key })}>
+              <div
+                className="l3 l3-sym"
+                style={{ color: s.color }}
+                onClick={() => onSelect({ kind: "symbol", key: s.key })}
+              >
                 <span className="han">{s.han}</span>
                 <small>
                   {s.name} · {DIRECTIONS[s.direction].name}
@@ -434,22 +434,32 @@ function FourSymbolsLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
       })}
     </group>
   );
-}
+};
 
 const WUXING_ANGLE: Record<string, number> = { hoa: -90, tho: -18, kim: 54, thuy: 126, moc: 198 };
 
-function WuxingLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
+const WuxingLayer = ({ onSelect }: { onSelect: (s: Selection) => void }) => {
   const R = 2.5;
   const y = MID_Y - 0.05;
   const pts = useMemo(
-    () => Object.fromEntries(WUXING_ORDER.map((k) => [k, polar3(R, WUXING_ANGLE[k], y)])) as Record<string, [number, number, number]>,
+    () =>
+      Object.fromEntries(WUXING_ORDER.map((k) => [k, polar3(R, WUXING_ANGLE[k], y)])) as Record<
+        string,
+        [number, number, number]
+      >,
     [y],
   );
   return (
     <group>
       {/* tương sinh: ngũ giác */}
       {WUXING_ORDER.map((k) => (
-        <Line key={`s-${k}`} points={[pts[k], pts[WUXING[k].generates]]} color={GLOW_GOLD} lineWidth={1.3} toneMapped={false} />
+        <Line
+          key={`s-${k}`}
+          points={[pts[k], pts[WUXING[k].generates]]}
+          color={GLOW_GOLD}
+          lineWidth={1.3}
+          toneMapped={false}
+        />
       ))}
       {/* tương khắc: ngôi sao */}
       {WUXING_ORDER.map((k) => (
@@ -471,7 +481,11 @@ function WuxingLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
           <group key={k}>
             <GlowSprite position={pts[k]} color={e.color} scale={0.55} opacity={0.6} />
             <Html position={[pts[k][0], pts[k][1] + 0.35, pts[k][2]]} center zIndexRange={HTML_Z}>
-              <div className="l3 l3-elem" style={{ color: e.color }} onClick={() => onSelect({ kind: "element", key: k })}>
+              <div
+                className="l3 l3-elem"
+                style={{ color: e.color }}
+                onClick={() => onSelect({ kind: "element", key: k })}
+              >
                 <span className="han">{e.han}</span>
                 <span>{e.name}</span>
               </div>
@@ -481,12 +495,12 @@ function WuxingLayer({ onSelect }: { onSelect: (s: Selection) => void }) {
       })}
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Tầng dưới: Lạc Thư – Nhân Đạo                                         */
 /* ------------------------------------------------------------------ */
-function LuoShuPyramid({ onSelect }: { onSelect: (s: Selection) => void }) {
+const LuoShuPyramid = ({ onSelect }: { onSelect: (s: Selection) => void }) => {
   const s = 2.4;
   const cell = (2 * s) / 3;
   const apex: [number, number, number] = [0, APEX_Y, 0];
@@ -524,13 +538,40 @@ function LuoShuPyramid({ onSelect }: { onSelect: (s: Selection) => void }) {
       {/* lưới 3x3 */}
       {[1, 2].map((i) => (
         <group key={`g-${i}`}>
-          <Line points={[[-s + cell * i, BASE_Y, -s], [-s + cell * i, BASE_Y, s]]} color={GOLD} lineWidth={0.6} transparent opacity={0.35} />
-          <Line points={[[-s, BASE_Y, -s + cell * i], [s, BASE_Y, -s + cell * i]]} color={GOLD} lineWidth={0.6} transparent opacity={0.35} />
+          <Line
+            points={[
+              [-s + cell * i, BASE_Y, -s],
+              [-s + cell * i, BASE_Y, s],
+            ]}
+            color={GOLD}
+            lineWidth={0.6}
+            transparent
+            opacity={0.35}
+          />
+          <Line
+            points={[
+              [-s, BASE_Y, -s + cell * i],
+              [s, BASE_Y, -s + cell * i],
+            ]}
+            color={GOLD}
+            lineWidth={0.6}
+            transparent
+            opacity={0.35}
+          />
         </group>
       ))}
 
       {/* đường đi 1 → 9 của Lạc Thư */}
-      <Line points={path} color="#ff6a45" lineWidth={1} transparent opacity={0.55} dashed dashSize={0.12} gapSize={0.08} />
+      <Line
+        points={path}
+        color="#ff6a45"
+        lineWidth={1}
+        transparent
+        opacity={0.55}
+        dashed
+        dashSize={0.12}
+        gapSize={0.08}
+      />
 
       {LUO_SHU.flat().map((n) => (
         <Html key={n} position={numberPos[n]} center zIndexRange={HTML_Z}>
@@ -545,9 +586,9 @@ function LuoShuPyramid({ onSelect }: { onSelect: (s: Selection) => void }) {
       </Html>
     </group>
   );
-}
+};
 
-function BottomTaiji() {
+const BottomTaiji = () => {
   const y = BASE_Y - 1.7;
   return (
     <group>
@@ -558,12 +599,12 @@ function BottomTaiji() {
       </Html>
     </group>
   );
-}
+};
 
 /* ------------------------------------------------------------------ */
 /* Ghép cảnh                                                            */
 /* ------------------------------------------------------------------ */
-export default function Scene({
+const Scene = ({
   layers,
   selection,
   onSelect,
@@ -571,7 +612,7 @@ export default function Scene({
   layers: Layers;
   selection: Selection;
   onSelect: (s: Selection) => void;
-}) {
+}) => {
   const selectedHex = selection?.kind === "hexagram" ? selection.number : null;
   return (
     <>
@@ -594,4 +635,6 @@ export default function Scene({
       <BottomTaiji />
     </>
   );
-}
+};
+
+export default Scene;

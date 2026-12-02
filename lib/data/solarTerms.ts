@@ -49,16 +49,23 @@ const RAW: Raw[] = [
 ];
 
 export const SOLAR_TERMS: SolarTerm[] = RAW.map(([name, han, longitude, month, day, season, meaning], index) => ({
-  index, name, han, longitude, month, day, season, meaning,
+  index,
+  name,
+  han,
+  longitude,
+  month,
+  day,
+  season,
+  meaning,
 }));
 
 /** Góc trên mặt phẳng phương vị: Xuân Phân ở Đông, Hạ Chí ở Nam, Thu Phân ở Tây, Đông Chí ở Bắc */
-export function solarTermAngle(longitude: number): number {
+export const solarTermAngle = (longitude: number): number => {
   return (180 + longitude) % 360;
-}
+};
 
 /** Tiết khí hiện hành (gần đúng theo ngày dương lịch) */
-export function currentSolarTerm(date: Date = new Date()): SolarTerm {
+export const currentSolarTerm = (date: Date = new Date()): SolarTerm => {
   const md = (date.getMonth() + 1) * 100 + date.getDate();
   const sorted = [...SOLAR_TERMS].sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
   let current = sorted[sorted.length - 1];
@@ -66,4 +73,4 @@ export function currentSolarTerm(date: Date = new Date()): SolarTerm {
     if (t.month * 100 + t.day <= md) current = t;
   }
   return current;
-}
+};

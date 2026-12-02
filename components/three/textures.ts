@@ -4,7 +4,7 @@ let taiji: THREE.CanvasTexture | null = null;
 let glow: THREE.CanvasTexture | null = null;
 
 /** Texture Thái Cực đồ vẽ bằng canvas (dùng chung cho mọi biểu tượng âm dương) */
-export function getTaijiTexture(): THREE.CanvasTexture {
+export const getTaijiTexture = (): THREE.CanvasTexture => {
   if (taiji) return taiji;
   const size = 512;
   const c = document.createElement("canvas");
@@ -59,10 +59,10 @@ export function getTaijiTexture(): THREE.CanvasTexture {
   taiji.colorSpace = THREE.SRGBColorSpace;
   taiji.anisotropy = 4;
   return taiji;
-}
+};
 
 /** Quầng sáng toả tròn dùng cho nền và điểm sáng */
-export function getGlowTexture(): THREE.CanvasTexture {
+export const getGlowTexture = (): THREE.CanvasTexture => {
   if (glow) return glow;
   const size = 256;
   const c = document.createElement("canvas");
@@ -77,4 +77,4 @@ export function getGlowTexture(): THREE.CanvasTexture {
   glow = new THREE.CanvasTexture(c);
   glow.colorSpace = THREE.SRGBColorSpace;
   return glow;
-}
+};

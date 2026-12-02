@@ -8,7 +8,7 @@ import { WUXING } from "@/lib/data/wuxing";
 
 export const metadata: Metadata = { title: "Tứ Tượng – I Ching Cosmos" };
 
-function Compass() {
+const Compass = () => {
   const S = 420;
   const c = S / 2;
   return (
@@ -40,9 +40,9 @@ function Compass() {
       <TaijiSvg cx={c} cy={c} r={36} />
     </svg>
   );
-}
+};
 
-export default function TuTuongPage() {
+const TuTuongPage = () => {
   return (
     <main className="page">
       <h1>Tứ Tượng 四象</h1>
@@ -59,7 +59,9 @@ export default function TuTuongPage() {
             <h3 style={{ margin: "12px 0 2px", color: "var(--gold)" }}>
               {d.name} <span className="han">{d.han}</span>
             </h3>
-            <div style={{ color: "var(--muted)" }}>Số {d.number} · ứng mùa {d.season}</div>
+            <div style={{ color: "var(--muted)" }}>
+              Số {d.number} · ứng mùa {d.season}
+            </div>
             <div style={{ marginTop: 10, display: "flex", justifyContent: "center", gap: 16 }}>
               {d.produces.map((k) => (
                 <span key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
@@ -83,7 +85,8 @@ export default function TuTuongPage() {
               </div>
               <p style={{ margin: "6px 0" }}>{s.description}</p>
               <div style={{ color: "var(--muted)", fontSize: 13 }}>
-                Phương {DIRECTIONS[s.direction].name} · {WUXING[s.element].name} · Mùa {s.season} · Tú: {s.mansions.join(", ")}
+                Phương {DIRECTIONS[s.direction].name} · {WUXING[s.element].name} · Mùa {s.season} · Tú:{" "}
+                {s.mansions.join(", ")}
               </div>
             </div>
           ))}
@@ -91,4 +94,6 @@ export default function TuTuongPage() {
       </div>
     </main>
   );
-}
+};
+
+export default TuTuongPage;

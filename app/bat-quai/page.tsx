@@ -8,7 +8,7 @@ import { WUXING } from "@/lib/data/wuxing";
 
 export const metadata: Metadata = { title: "Bát Quái – I Ching Cosmos" };
 
-export default function BatQuaiPage() {
+const BatQuaiPage = () => {
   return (
     <main className="page">
       <h1>Bát Quái 八卦</h1>
@@ -19,10 +19,24 @@ export default function BatQuaiPage() {
 
       <h2>Từ Thái Cực đến Bát Quái</h2>
       <div className="card" style={{ overflowX: "auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(8, minmax(70px, 1fr))", gap: 8, textAlign: "center", minWidth: 600 }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(8, minmax(70px, 1fr))",
+            gap: 8,
+            textAlign: "center",
+            minWidth: 600,
+          }}
+        >
           {TRIGRAM_ORDER.map((k) => (
             <div key={k}>
-              <Glyph lines={TRIGRAMS[k].lines} width={36} lineHeight={5} gap={4} color={WUXING[TRIGRAMS[k].element].color} />
+              <Glyph
+                lines={TRIGRAMS[k].lines}
+                width={36}
+                lineHeight={5}
+                gap={4}
+                color={WUXING[TRIGRAMS[k].element].color}
+              />
               <div>{TRIGRAMS[k].name}</div>
             </div>
           ))}
@@ -68,8 +82,15 @@ export default function BatQuaiPage() {
         <table>
           <thead>
             <tr>
-              <th>Quái</th><th>Tượng</th><th>Tính</th><th>Hành</th><th>Gia đình</th><th>Thân</th><th>Vật</th>
-              <th>Tiên thiên</th><th>Hậu thiên</th>
+              <th>Quái</th>
+              <th>Tượng</th>
+              <th>Tính</th>
+              <th>Hành</th>
+              <th>Gia đình</th>
+              <th>Thân</th>
+              <th>Vật</th>
+              <th>Tiên thiên</th>
+              <th>Hậu thiên</th>
             </tr>
           </thead>
           <tbody>
@@ -80,14 +101,20 @@ export default function BatQuaiPage() {
                   <td style={{ whiteSpace: "nowrap" }}>
                     <span style={{ fontSize: 20 }}>{t.symbol}</span> {t.name} <span className="han">{t.han}</span>
                   </td>
-                  <td>{t.image} {t.imageHan}</td>
+                  <td>
+                    {t.image} {t.imageHan}
+                  </td>
                   <td>{t.attribute}</td>
                   <td style={{ color: WUXING[t.element].color }}>{WUXING[t.element].name}</td>
                   <td>{t.family}</td>
                   <td>{t.body}</td>
                   <td>{t.animal}</td>
-                  <td>{t.tienThien.number} · {DIRECTIONS[t.tienThien.direction].name}</td>
-                  <td>{DIRECTIONS[t.hauThien.direction].name} · {t.hauThien.lacThu}</td>
+                  <td>
+                    {t.tienThien.number} · {DIRECTIONS[t.tienThien.direction].name}
+                  </td>
+                  <td>
+                    {DIRECTIONS[t.hauThien.direction].name} · {t.hauThien.lacThu}
+                  </td>
                 </tr>
               );
             })}
@@ -96,4 +123,6 @@ export default function BatQuaiPage() {
       </div>
     </main>
   );
-}
+};
+
+export default BatQuaiPage;

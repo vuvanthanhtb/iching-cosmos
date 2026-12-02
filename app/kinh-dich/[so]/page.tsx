@@ -15,28 +15,32 @@ import { WUXING } from "@/lib/data/wuxing";
 
 type Params = Promise<{ so: string }>;
 
-export function generateStaticParams() {
+export const generateStaticParams = () => {
   return HEXAGRAMS.map((h) => ({ so: String(h.number) }));
-}
+};
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {
   const { so } = await params;
   const h = hexagramByNumber(Number(so));
   return { title: h ? `${h.number}. ${h.name} ${h.han} – I Ching Cosmos` : "Không tìm thấy quẻ" };
-}
+};
 
 const POS = ["Sơ", "Nhị", "Tam", "Tứ", "Ngũ", "Thượng"];
 
-function lineName(bit: number, i: number) {
+const lineName = (bit: number, i: number) => {
   const v = bit ? "Cửu" : "Lục";
   if (i === 0) return `Sơ ${v}`;
   if (i === 5) return `Thượng ${v}`;
   return `${v} ${POS[i]}`;
-}
+};
 
-function MiniLink({ h, label }: { h: Hexagram; label: string }) {
+const MiniLink = ({ h, label }: { h: Hexagram; label: string }) => {
   return (
-    <Link href={`/kinh-dich/${h.number}`} className="card" style={{ display: "flex", gap: 12, alignItems: "center", color: "var(--text)" }}>
+    <Link
+      href={`/kinh-dich/${h.number}`}
+      className="card"
+      style={{ display: "flex", gap: 12, alignItems: "center", color: "var(--text)" }}
+    >
       <Glyph lines={h.lines} width={30} lineHeight={3} gap={2.5} color="#e8c48a" />
       <span>
         <span className="tag">{label}</span>
@@ -45,10 +49,10 @@ function MiniLink({ h, label }: { h: Hexagram; label: string }) {
       </span>
     </Link>
   );
-}
+};
 
 /** Quan hệ ngũ hành giữa thượng quái và hạ quái */
-function relation(h: Hexagram) {
+const relation = (h: Hexagram) => {
   const u = h.upper.element;
   const l = h.lower.element;
   if (u === l) return `Thượng – hạ đồng hành ${WUXING[u].name}: tỷ hoà.`;
@@ -56,9 +60,9 @@ function relation(h: Hexagram) {
   if (WUXING[l].generates === u) return `${WUXING[l].name} (hạ) sinh ${WUXING[u].name} (thượng): dưới phụng trên.`;
   if (WUXING[u].overcomes === l) return `${WUXING[u].name} (thượng) khắc ${WUXING[l].name} (hạ): trên áp chế dưới.`;
   return `${WUXING[l].name} (hạ) khắc ${WUXING[u].name} (thượng): dưới phạm trên.`;
-}
+};
 
-export default async function HexagramPage({ params }: { params: Params }) {
+const HexagramPage = async ({ params }: { params: Params }) => {
   const { so } = await params;
   const h = hexagramByNumber(Number(so));
   if (!h) notFound();
@@ -76,12 +80,16 @@ export default async function HexagramPage({ params }: { params: Params }) {
         <div>
           <div className="tag">Quẻ số {h.number}</div>
           <h1 style={{ marginTop: 8 }}>{h.name}</h1>
-          <div className="han" style={{ fontSize: 40, color: "var(--gold)" }}>{h.han}</div>
+          <div className="han" style={{ fontSize: 40, color: "var(--gold)" }}>
+            {h.han}
+          </div>
           <p style={{ fontSize: 18, margin: "8px 0 0", color: "#e8c48a" }}>{h.keywords}</p>
         </div>
       </div>
 
-      <p className="lead" style={{ marginTop: 24, fontSize: 18, color: "var(--text)" }}>{h.advice}</p>
+      <p className="lead" style={{ marginTop: 24, fontSize: 18, color: "var(--text)" }}>
+        {h.advice}
+      </p>
 
       <div className="grid grid-2" style={{ marginTop: 24 }}>
         {[
@@ -117,29 +125,32 @@ export default async function HexagramPage({ params }: { params: Params }) {
             </tr>
           </thead>
           <tbody>
-            {[...h.lines].map((b, i) => ({ b, i })).reverse().map(({ b, i }) => {
-              const proper = (i % 2 === 0) === (b === 1);
-              const ch = changeLine(h, i);
-              return (
-                <tr key={i}>
-                  <td>
-                    <Glyph lines={[b]} width={36} lineHeight={5} color={b ? "#e8c48a" : "#c0563a"} />
-                  </td>
-                  <td>{lineName(b, i)}</td>
-                  <td>{b ? "Dương" : "Âm"}</td>
-                  <td>
-                    {proper ? "Đắc chính" : "Thất chính"}
-                    {i === 1 || i === 4 ? " · Đắc trung" : ""}
-                    {i === 4 ? " · Vị quân" : ""}
-                  </td>
-                  <td>
-                    <Link href={`/kinh-dich/${ch.number}`}>
-                      {ch.number}. {ch.name}
-                    </Link>
-                  </td>
-                </tr>
-              );
-            })}
+            {[...h.lines]
+              .map((b, i) => ({ b, i }))
+              .reverse()
+              .map(({ b, i }) => {
+                const proper = (i % 2 === 0) === (b === 1);
+                const ch = changeLine(h, i);
+                return (
+                  <tr key={i}>
+                    <td>
+                      <Glyph lines={[b]} width={36} lineHeight={5} color={b ? "#e8c48a" : "#c0563a"} />
+                    </td>
+                    <td>{lineName(b, i)}</td>
+                    <td>{b ? "Dương" : "Âm"}</td>
+                    <td>
+                      {proper ? "Đắc chính" : "Thất chính"}
+                      {i === 1 || i === 4 ? " · Đắc trung" : ""}
+                      {i === 4 ? " · Vị quân" : ""}
+                    </td>
+                    <td>
+                      <Link href={`/kinh-dich/${ch.number}`}>
+                        {ch.number}. {ch.name}
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
           </tbody>
         </table>
       </div>
@@ -153,9 +164,15 @@ export default async function HexagramPage({ params }: { params: Params }) {
 
       <hr className="rule" style={{ marginTop: 40 }} />
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-        <Link href={`/kinh-dich/${prev.number}`}>← {prev.number}. {prev.name}</Link>
-        <Link href={`/kinh-dich/${next.number}`}>{next.number}. {next.name} →</Link>
+        <Link href={`/kinh-dich/${prev.number}`}>
+          ← {prev.number}. {prev.name}
+        </Link>
+        <Link href={`/kinh-dich/${next.number}`}>
+          {next.number}. {next.name} →
+        </Link>
       </div>
     </main>
   );
-}
+};
+
+export default HexagramPage;

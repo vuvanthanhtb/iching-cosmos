@@ -2,7 +2,19 @@ import type { Bit } from "@/lib/data/trigrams";
 import { deg2rad } from "@/lib/data/directions";
 
 /** Thái Cực đồ dạng SVG */
-export function TaijiSvg({ cx, cy, r, light = "#f5e9cc", dark = "#121010" }: { cx: number; cy: number; r: number; light?: string; dark?: string }) {
+export const TaijiSvg = ({
+  cx,
+  cy,
+  r,
+  light = "#f5e9cc",
+  dark = "#121010",
+}: {
+  cx: number;
+  cy: number;
+  r: number;
+  light?: string;
+  dark?: string;
+}) => {
   const h = r / 2;
   return (
     <g>
@@ -16,13 +28,13 @@ export function TaijiSvg({ cx, cy, r, light = "#f5e9cc", dark = "#121010" }: { c
       <circle cx={cx} cy={cy + h} r={r / 7} fill={light} />
     </g>
   );
-}
+};
 
 /**
  * Vẽ quẻ theo phương xuyên tâm: hào sơ gần tâm nhất, các thanh vuông góc với bán kính.
  * angleDeg theo hệ phương vị (Nam = -90° ở trên).
  */
-export function RadialGlyph({
+export const RadialGlyph = ({
   cx,
   cy,
   angleDeg,
@@ -42,7 +54,7 @@ export function RadialGlyph({
   thickness?: number;
   step?: number;
   color?: string;
-}) {
+}) => {
   const a = deg2rad(angleDeg);
   const ux = Math.cos(a);
   const uy = Math.sin(a);
@@ -68,4 +80,4 @@ export function RadialGlyph({
       })}
     </g>
   );
-}
+};

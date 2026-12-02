@@ -22,5 +22,13 @@ export const LUO_SHU: number[][] = [
 ];
 
 export const LUO_SHU_DIRECTION: Record<number, Direction> = {
-  1: "N", 2: "SW", 3: "E", 4: "SE", 5: "C", 6: "NW", 7: "W", 8: "NE", 9: "S",
+  1: "N",
+  2: "SW",
+  3: "E",
+  4: "SE",
+  5: "C",
+  6: "NW",
+  7: "W",
+  8: "NE",
+  9: "S",
 };

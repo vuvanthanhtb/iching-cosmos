@@ -7,7 +7,7 @@ import HexagramBrowser from "./HexagramBrowser";
 
 export const metadata: Metadata = { title: "64 Quẻ Kinh Dịch – I Ching Cosmos" };
 
-export default function KinhDichPage() {
+const KinhDichPage = () => {
   return (
     <main className="page">
       <h1>64 Quẻ Kinh Dịch</h1>
@@ -42,7 +42,11 @@ export default function KinhDichPage() {
                   const h = HEXAGRAMS.find((x) => x.upper.key === u && x.lower.key === l)!;
                   return (
                     <td key={l} style={{ textAlign: "center" }}>
-                      <Link href={`/kinh-dich/${h.number}`} title={h.name} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                      <Link
+                        href={`/kinh-dich/${h.number}`}
+                        title={h.name}
+                        style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 4 }}
+                      >
                         <Glyph lines={h.lines} width={22} lineHeight={2.5} gap={2} />
                         <small>{h.number}</small>
                       </Link>
@@ -56,4 +60,6 @@ export default function KinhDichPage() {
       </div>
     </main>
   );
-}
+};
+
+export default KinhDichPage;

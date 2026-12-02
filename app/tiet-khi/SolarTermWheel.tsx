@@ -9,19 +9,29 @@ import { SEASONS, SOLAR_TERMS, currentSolarTerm, solarTermAngle, type SolarTerm 
 
 /** 12 Tịch quái (quẻ tiêu tức) gắn với 12 trung khí */
 export const TICH_QUAI: Record<string, number> = {
-  "Đông Chí": 24, "Đại Hàn": 19, "Vũ Thủy": 11, "Xuân Phân": 34, "Cốc Vũ": 43, "Tiểu Mãn": 1,
-  "Hạ Chí": 44, "Đại Thử": 33, "Xử Thử": 12, "Thu Phân": 20, "Sương Giáng": 23, "Tiểu Tuyết": 2,
+  "Đông Chí": 24,
+  "Đại Hàn": 19,
+  "Vũ Thủy": 11,
+  "Xuân Phân": 34,
+  "Cốc Vũ": 43,
+  "Tiểu Mãn": 1,
+  "Hạ Chí": 44,
+  "Đại Thử": 33,
+  "Xử Thử": 12,
+  "Thu Phân": 20,
+  "Sương Giáng": 23,
+  "Tiểu Tuyết": 2,
 };
 
-function sector(c: number, r0: number, r1: number, a0: number, a1: number) {
+const sector = (c: number, r0: number, r1: number, a0: number, a1: number) => {
   const [x0, y0] = polar2(c, c, r1, a0);
   const [x1, y1] = polar2(c, c, r1, a1);
   const [x2, y2] = polar2(c, c, r0, a1);
   const [x3, y3] = polar2(c, c, r0, a0);
   return `M ${x0} ${y0} A ${r1} ${r1} 0 0 1 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 0 0 ${x3} ${y3} Z`;
-}
+};
 
-export default function SolarTermWheel() {
+const SolarTermWheel = () => {
   const [now, setNow] = useState<SolarTerm | null>(null);
   const [focus, setFocus] = useState<SolarTerm | null>(null);
   useEffect(() => setNow(currentSolarTerm()), []);
@@ -42,7 +52,12 @@ export default function SolarTermWheel() {
           const rot = a + 7.5 + 90;
           const flip = ((rot % 360) + 360) % 360 > 90 && ((rot % 360) + 360) % 360 < 270;
           return (
-            <g key={t.index} style={{ cursor: "pointer" }} onMouseEnter={() => setFocus(t)} onMouseLeave={() => setFocus(null)}>
+            <g
+              key={t.index}
+              style={{ cursor: "pointer" }}
+              onMouseEnter={() => setFocus(t)}
+              onMouseLeave={() => setFocus(null)}
+            >
               <path
                 d={d}
                 fill={SEASONS[t.season].color}
@@ -113,4 +128,6 @@ export default function SolarTermWheel() {
       </div>
     </div>
   );
-}
+};
+
+export default SolarTermWheel;

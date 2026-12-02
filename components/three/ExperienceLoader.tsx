@@ -11,6 +11,8 @@ const Experience = dynamic(() => import("./Experience"), {
   ),
 });
 
-export default function ExperienceLoader() {
+const ExperienceLoader = () => {
   return <Experience />;
-}
+};
+
+export default ExperienceLoader;

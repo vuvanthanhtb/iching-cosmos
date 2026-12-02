@@ -3,25 +3,44 @@ import { WUXING, WUXING_ORDER, type ElementKey } from "@/lib/data/wuxing";
 
 const ANGLE: Record<ElementKey, number> = { hoa: -90, tho: -18, kim: 54, thuy: 126, moc: 198 };
 
-function shorten([x1, y1]: [number, number], [x2, y2]: [number, number], d: number) {
+const shorten = ([x1, y1]: [number, number], [x2, y2]: [number, number], d: number) => {
   const len = Math.hypot(x2 - x1, y2 - y1);
   const ux = (x2 - x1) / len;
   const uy = (y2 - y1) / len;
   return { x1: x1 + ux * d, y1: y1 + uy * d, x2: x2 - ux * d, y2: y2 - uy * d };
-}
+};
 
-export default function WuxingDiagram() {
+const WuxingDiagram = () => {
   const S = 440;
   const c = S / 2;
   const R = 150;
-  const pos = Object.fromEntries(WUXING_ORDER.map((k) => [k, polar2(c, c, R, ANGLE[k])])) as Record<ElementKey, [number, number]>;
+  const pos = Object.fromEntries(WUXING_ORDER.map((k) => [k, polar2(c, c, R, ANGLE[k])])) as Record<
+    ElementKey,
+    [number, number]
+  >;
   return (
     <svg viewBox={`0 0 ${S} ${S}`} className="svg-wrap" role="img" aria-label="Ngũ hành tương sinh tương khắc">
       <defs>
-        <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker
+          id="arrow-gold"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
           <path d="M0,0 L10,5 L0,10 z" fill="#e8c48a" />
         </marker>
-        <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker
+          id="arrow-red"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
           <path d="M0,0 L10,5 L0,10 z" fill="#ff5a45" />
         </marker>
       </defs>
@@ -33,7 +52,14 @@ export default function WuxingDiagram() {
       {WUXING_ORDER.map((k) => {
         const l = shorten(pos[k], pos[WUXING[k].overcomes], 40);
         return (
-          <line key={`k${k}`} {...l} stroke="#ff5a45" strokeWidth={1.5} strokeDasharray="6 5" markerEnd="url(#arrow-red)" />
+          <line
+            key={`k${k}`}
+            {...l}
+            stroke="#ff5a45"
+            strokeWidth={1.5}
+            strokeDasharray="6 5"
+            markerEnd="url(#arrow-red)"
+          />
         );
       })}
       {WUXING_ORDER.map((k) => {
@@ -52,8 +78,10 @@ export default function WuxingDiagram() {
         );
       })}
       <text x={c} y={S - 8} textAnchor="middle" fill="#a59a88" fontSize={12}>
-        ── tương sinh   - - - tương khắc
+        ── tương sinh - - - tương khắc
       </text>
     </svg>
   );
-}
+};
+
+export default WuxingDiagram;

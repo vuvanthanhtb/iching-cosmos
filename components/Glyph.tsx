@@ -14,7 +14,7 @@ interface GlyphProps {
 }
 
 /** Vẽ quẻ (2, 3 hoặc 6 hào) bằng các thanh ngang. Hào dương liền, hào âm đứt. */
-export default function Glyph({
+const Glyph = ({
   lines,
   width = 40,
   lineHeight = 5,
@@ -23,7 +23,7 @@ export default function Glyph({
   moving = [],
   movingColor = "#ff6a45",
   className,
-}: GlyphProps) {
+}: GlyphProps) => {
   const top = [...lines].map((b, i) => ({ b, i })).reverse();
   return (
     <span
@@ -44,4 +44,6 @@ export default function Glyph({
       })}
     </span>
   );
-}
+};
+
+export default Glyph;

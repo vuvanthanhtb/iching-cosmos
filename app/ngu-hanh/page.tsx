@@ -5,7 +5,7 @@ import { WUXING, WUXING_ORDER } from "@/lib/data/wuxing";
 
 export const metadata: Metadata = { title: "Ngũ Hành – I Ching Cosmos" };
 
-export default function NguHanhPage() {
+const NguHanhPage = () => {
   return (
     <main className="page">
       <h1>Ngũ Hành 五行</h1>
@@ -18,13 +18,19 @@ export default function NguHanhPage() {
         <WuxingDiagram />
         <div>
           <h2 style={{ marginTop: 0 }}>Tương sinh 相生</h2>
-          <p>Mộc → Hỏa → Thổ → Kim → Thủy → Mộc. Gỗ cháy thành lửa, lửa thành tro đất, đất kết thành kim loại, kim loại ngưng tụ nước, nước nuôi cây.</p>
+          <p>
+            Mộc → Hỏa → Thổ → Kim → Thủy → Mộc. Gỗ cháy thành lửa, lửa thành tro đất, đất kết thành kim loại, kim loại
+            ngưng tụ nước, nước nuôi cây.
+          </p>
           <h2>Tương khắc 相剋</h2>
-          <p>Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc. Rễ cây xuyên đất, đất ngăn nước, nước dập lửa, lửa nung chảy kim loại, dao rìu chặt cây.</p>
+          <p>
+            Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc. Rễ cây xuyên đất, đất ngăn nước,
+            nước dập lửa, lửa nung chảy kim loại, dao rìu chặt cây.
+          </p>
           <h2>Tương thừa – Tương vũ</h2>
           <p>
-            Khi một hành quá vượng, nó khắc quá mức hành bị khắc (<em>tương thừa</em>), hoặc quay ngược lại khắc hành vốn
-            khắc mình (<em>tương vũ</em>). Đó là trạng thái mất cân bằng – “phân mảnh, tương hại, đối lập”.
+            Khi một hành quá vượng, nó khắc quá mức hành bị khắc (<em>tương thừa</em>), hoặc quay ngược lại khắc hành
+            vốn khắc mình (<em>tương vũ</em>). Đó là trạng thái mất cân bằng – “phân mảnh, tương hại, đối lập”.
           </p>
         </div>
       </div>
@@ -34,8 +40,16 @@ export default function NguHanhPage() {
         <table>
           <thead>
             <tr>
-              <th>Hành</th><th>Phương</th><th>Mùa</th><th>Màu</th><th>Tạng – Phủ</th><th>Giác quan</th>
-              <th>Cảm xúc</th><th>Vị</th><th>Hà Đồ</th><th>Hành tinh</th>
+              <th>Hành</th>
+              <th>Phương</th>
+              <th>Mùa</th>
+              <th>Màu</th>
+              <th>Tạng – Phủ</th>
+              <th>Giác quan</th>
+              <th>Cảm xúc</th>
+              <th>Vị</th>
+              <th>Hà Đồ</th>
+              <th>Hành tinh</th>
             </tr>
           </thead>
           <tbody>
@@ -44,7 +58,10 @@ export default function NguHanhPage() {
               return (
                 <tr key={k}>
                   <td style={{ color: e.color, whiteSpace: "nowrap" }}>
-                    <span className="han" style={{ fontSize: 20 }}>{e.han}</span> {e.name}
+                    <span className="han" style={{ fontSize: 20 }}>
+                      {e.han}
+                    </span>{" "}
+                    {e.name}
                   </td>
                   <td>{DIRECTIONS[e.direction].name}</td>
                   <td>{e.season}</td>
@@ -80,4 +97,6 @@ export default function NguHanhPage() {
       </div>
     </main>
   );
-}
+};
+
+export default NguHanhPage;

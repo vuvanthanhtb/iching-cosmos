@@ -3,7 +3,7 @@ import Divination from "./Divination";
 
 export const metadata: Metadata = { title: "Gieo Quẻ – I Ching Cosmos" };
 
-export default function GieoQuePage() {
+const GieoQuePage = () => {
   return (
     <main className="page">
       <h1>Gieo Quẻ</h1>
@@ -15,4 +15,6 @@ export default function GieoQuePage() {
       <Divination />
     </main>
   );
-}
+};
+
+export default GieoQuePage;

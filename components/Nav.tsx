@@ -14,7 +14,7 @@ const LINKS = [
   { href: "/gieo-que", label: "Gieo Quẻ" },
 ];
 
-export default function Nav() {
+const Nav = () => {
   const pathname = usePathname();
   return (
     <header className="nav">
@@ -33,4 +33,6 @@ export default function Nav() {
       </nav>
     </header>
   );
-}
+};
+
+export default Nav;

@@ -21,13 +21,13 @@ export const DIRECTIONS: Record<Direction, { name: string; han: string; angle: n
 export const deg2rad = (d: number) => (d * Math.PI) / 180;
 
 /** Toạ độ 3D trên mặt phẳng ngang */
-export function polar3(r: number, angleDeg: number, y = 0): [number, number, number] {
+export const polar3 = (r: number, angleDeg: number, y = 0): [number, number, number] => {
   const a = deg2rad(angleDeg);
   return [r * Math.cos(a), y, r * Math.sin(a)];
-}
+};
 
 /** Toạ độ 2D cho SVG (Nam ở trên, Đông bên trái) */
-export function polar2(cx: number, cy: number, r: number, angleDeg: number): [number, number] {
+export const polar2 = (cx: number, cy: number, r: number, angleDeg: number): [number, number] => {
   const a = deg2rad(angleDeg);
   return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-}
+};

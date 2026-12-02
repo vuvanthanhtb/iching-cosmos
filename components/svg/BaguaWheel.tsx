@@ -3,11 +3,16 @@ import { TRIGRAMS, TRIGRAM_ORDER } from "@/lib/data/trigrams";
 import { WUXING } from "@/lib/data/wuxing";
 import { RadialGlyph, TaijiSvg } from "./primitives";
 
-export default function BaguaWheel({ mode }: { mode: "tien" | "hau" }) {
+const BaguaWheel = ({ mode }: { mode: "tien" | "hau" }) => {
   const S = 440;
   const c = S / 2;
   return (
-    <svg viewBox={`0 0 ${S} ${S}`} className="svg-wrap" role="img" aria-label={mode === "tien" ? "Bát quái Tiên thiên" : "Bát quái Hậu thiên"}>
+    <svg
+      viewBox={`0 0 ${S} ${S}`}
+      className="svg-wrap"
+      role="img"
+      aria-label={mode === "tien" ? "Bát quái Tiên thiên" : "Bát quái Hậu thiên"}
+    >
       <circle cx={c} cy={c} r={200} fill="none" stroke="rgba(232,196,138,0.25)" />
       <circle cx={c} cy={c} r={120} fill="none" stroke="rgba(232,196,138,0.25)" />
       {Array.from({ length: 8 }, (_, i) => {
@@ -40,4 +45,6 @@ export default function BaguaWheel({ mode }: { mode: "tien" | "hau" }) {
       })}
     </svg>
   );
-}
+};
+
+export default BaguaWheel;
